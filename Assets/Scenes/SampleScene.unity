@@ -710,7 +710,7 @@ MonoBehaviour:
   head: {fileID: 0}
   planeManager: {fileID: 0}
   useScannedFloor: 1
-  floorHeightAdjust: 0
+  floorHeightAdjust: -0.15
   forcePassthrough: 1
   characterMaterial: {fileID: 2100000, guid: 3b78aee3612154d138cc26b5be59cc62, type: 2}
   markerMaterial: {fileID: 2100000, guid: 891b7b14b55014b778a383b5bf508c4b, type: 2}
@@ -1189,7 +1189,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1169920386
 Transform:
   m_ObjectHideFlags: 0
