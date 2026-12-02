@@ -1,5 +1,36 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &7073667516489188583
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 532252935786323401}
+  m_Layer: 0
+  m_Name: Ruler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &532252935786323401
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7073667516489188583}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1.5, y: 1.668, z: -0.204}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 6324596894566136312}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &5413457872157919707
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -55,11 +86,19 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 2082083721768661027, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 532252935786323401}
     - targetCorrespondingSourceObject: {fileID: 2082083721768661029, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
       insertIndex: 0
       addedObject: {fileID: 8599263144106938482}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
+--- !u!4 &6324596894566136312 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2082083721768661027, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
+  m_PrefabInstance: {fileID: 5413457872157919707}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &6324596894566136318 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2082083721768661029, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
@@ -75,15 +114,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: -8679921383154817045, guid: ab1abf209f0c32a4ea554d6e467e7283, type: 3}
       propertyPath: m_LocalScale.x
-      value: 0.0004
+      value: 0.00037
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab1abf209f0c32a4ea554d6e467e7283, type: 3}
       propertyPath: m_LocalScale.y
-      value: 0.0004
+      value: 0.00037
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab1abf209f0c32a4ea554d6e467e7283, type: 3}
       propertyPath: m_LocalScale.z
-      value: 0.0004
+      value: 0.00037
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: ab1abf209f0c32a4ea554d6e467e7283, type: 3}
       propertyPath: m_LocalPosition.x
