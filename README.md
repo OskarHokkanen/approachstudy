@@ -60,12 +60,45 @@ All positions are measured from the **calibrated spot** (where the participant s
 | `scale` | Size multiplier for the cube or model | `1.25` = 25 % bigger |
 | `modelPositionOffset` | Moves the visible model away from its path (x = the character's right, z = its forward). Use it for models whose pivot isn't centred, or to offset the body on purpose | `0.1, 0, 0` |
 | `modelRotationOffset` | Rotates the model, e.g. `0, 180, 0` if it faces backwards | – |
+| `footstepClips` | Footstep sounds, played from the character's feet. One is picked at random per step. Empty = silent | 4–6 clips |
+| `footstepVolume` | Footstep loudness, 0–1 | `0.8` |
+| `footstepTiming` | **Auto** (animation events if the walk animation has them, otherwise distance), **Distance** or **Animation Events** | Auto |
+| `stepLength` | Distance timing: metres per footstep; time between steps = `stepLength / speed` | `0.7` |
+| `footstepPitchVariation` | Random pitch change per step so repeats sound natural | `0.05` |
 
 **To make a character walk past the participant:** set `endBehaviour` to *Walk Past Then Vanish* and set a non-zero `lateralOffset`, otherwise it walks straight through them. Walk-past trials ignore `stopDistance` and `holdTime`.
 
 **Check the room.** The character doesn't avoid furniture, and passthrough doesn't hide it behind real objects. Make sure there's free space of `startDistance` in front of the spot, plus `walkPastDistance` behind it for walk-past trials.
 
 **Settings are built into the app.** After changing trials, rebuild with Build And Run.
+
+## Sound
+
+**Footsteps** are set per trial (see the table above), so you can compare trials with and without sound, or give each model its own steps. They come from a 3D sound source at the character's feet: the participant hears where the character is, and it gets louder as it comes closer. The config's `footstepFullVolumeDistance` (default 1 m) and `footstepMaxDistance` (default 20 m) control how loudness changes with distance.
+
+**Syncing footsteps with the walk animation.** By default, steps are timed by distance walked, which doesn't line up exactly with an animated model's feet. To make the sound play exactly when a foot lands, add Animation Events to the walk clip:
+
+1. Select the model file (e.g. `Visualization Characters/Casual Male/Model/casual_male.fbx`) and open the **Animation** tab in the Inspector.
+2. Pick the walk clip (`Rig|man_walk_in_place`) and open **Events**.
+3. Scrub the preview to the frame where the left foot touches the floor and click **Add Event**. Set **Function** to `Footstep`. Do the same for the right foot. That's usually two events per loop.
+4. Click **Apply**.
+
+With `footstepTiming` on **Auto**, every trial using that model now plays steps from the animation. `trials.csv` has a `footstep_timing` column showing which method was used. The walk speed of the animation itself is set on the Walk state in the Animator (`Speed` field); if the feet slide over the floor, change it until the steps match the walking speed.
+
+**Ambient sound** is one looping clip for the whole study, set in the config under *Ambient sound*. It is not directional, so it sounds the same whichever way the participant turns.
+
+| Setting | What it controls |
+| --- | --- |
+| `ambientClip` | The looping background sound. Empty = none |
+| `ambientVolume` | Loudness, 0–1 |
+| `ambientMode` | **Always** (from app start), **During Session** (from calibration to the end), **During Trials** (only while a character is out) or **Off** |
+| `ambientFadeTime` | Seconds to fade in and out |
+
+**Adding sound files.** Drag `.wav` or `.ogg` files into `Assets/ApproachStudy/Audio`, then drag them into `footstepClips` or `ambientClip`. For footsteps, set the clips' *Load Type* to *Decompress On Load* so they start without delay. For an ambient loop, use a clip that loops cleanly. Rebuild the app after changing sounds.
+
+**Check the sound in the headset.** Footsteps are positioned by Unity's built-in 3D audio, which pans left/right and sets loudness by distance. For more realistic direction (front/back, height), install the Meta XR Audio SDK and select it as the *Spatializer Plugin* in *Project Settings > Audio*; the footsteps use it automatically. Set the headset volume to the same level for every participant.
+
+`trials.csv` records `footstep_clips`, `footstep_volume`, `step_length_m`, `footsteps_played` and `footstep_timing` for each trial. `session.txt` records the ambient settings.
 
 ## Trial orders
 
@@ -152,6 +185,7 @@ To copy it, connect the Quest to a computer with USB and allow file access in th
 | `min_head_to_char_m`, `t_min_head_to_char_s` | Closest the character came, and when |
 | `max_abs_yaw_change_deg` | Largest head turn (left/right) during the trial |
 | `start_rel_right_m`, `start_rel_forward_m` | How far from the spot they stood when the trial began |
+| `footsteps_played` | Number of footstep sounds played in the trial (0 if the trial has none) |
 | `aborted`, `attempt` | 1 = aborted trial; attempt counts redos |
 
 Recording starts when the character appears and continues for `postTrialRecordTime` seconds (default 1.5) after it finishes, to capture late reactions.

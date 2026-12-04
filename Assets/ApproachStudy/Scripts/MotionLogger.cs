@@ -94,6 +94,7 @@ namespace ApproachStudy
                 "start_distance_m", "lateral_offset_m", "approach_angle_deg", "speed_mps", "start_delay_s",
                 "stop_distance_m", "end_behaviour", "hold_time_s", "walk_past_m", "scale",
                 "model_offset_x", "model_offset_y", "model_offset_z",
+                "footstep_clips", "footstep_volume", "step_length_m", "footsteps_played", "footstep_timing",
                 "start_rel_right_m", "start_rel_forward_m",
                 "max_disp_from_trial_start_m", "t_max_disp_s", "max_disp_from_calib_m",
                 "max_retreat_m", "max_advance_m", "max_side_right_m", "max_side_left_m",
@@ -216,7 +217,9 @@ namespace ApproachStudy
                 F(charRelRight), F(charRelForward), F(headToChar));
         }
 
-        public void EndTrial(bool aborted)
+        /// <param name="footsteps">Footsteps the character played this trial (-1 = unknown).</param>
+        /// <param name="footstepTiming">Distance or AnimationEvents, as used in this trial.</param>
+        public void EndTrial(bool aborted, int footsteps = -1, string footstepTiming = "")
         {
             if (!TrialOpen) return;
             TrialOpen = false;
@@ -233,6 +236,7 @@ namespace ApproachStudy
                 F(def.startDistance), F(def.lateralOffset), F(def.approachAngle), F(def.speed), F(def.startDelay),
                 F(def.stopDistance), def.endBehaviour.ToString(), F(def.holdTime), F(def.walkPastDistance), F(def.scale),
                 F(def.modelPositionOffset.x), F(def.modelPositionOffset.y), F(def.modelPositionOffset.z),
+                Esc(def.FootstepClipNames), F(def.footstepVolume), F(def.stepLength), I(footsteps), Esc(footstepTiming),
                 F(startRight), F(startForward),
                 F(_maxDispStart), F(_tMaxDispStart, "0.000"), F(_maxDispCalib),
                 F(_maxRetreat), F(_maxAdvance), F(_maxRight), F(_maxLeft),

@@ -14,6 +14,17 @@ namespace ApproachStudy
         WalkPastThenVanish
     }
 
+    /// <summary>What decides when a footstep sound plays.</summary>
+    public enum FootstepTiming
+    {
+        /// <summary>Animation Events if the model's walk animation has 'Footstep' events, otherwise Distance.</summary>
+        Auto,
+        /// <summary>One step every Step Length metres walked.</summary>
+        Distance,
+        /// <summary>Only on 'Footstep' Animation Events in the walk animation, so sounds match the feet exactly.</summary>
+        AnimationEvents
+    }
+
     /// <summary>
     /// One kind of approach. All distances are in metres, angles in degrees, speed in metres/second.
     /// Positions are relative to the calibrated spot and the direction the participant faced when calibrated.
@@ -75,6 +86,47 @@ namespace ApproachStudy
 
         [Tooltip("For Walk Past Then Vanish: how far past the participant it keeps walking (metres).")]
         [Min(0f)] public float walkPastDistance = 2f;
+
+        [Header("Footsteps")]
+        [Tooltip("Footstep sounds, played from the character's feet as it walks. One is picked at random for each step " +
+                 "(never the same one twice in a row). Leave empty for a silent character.")]
+        public AudioClip[] footstepClips = new AudioClip[0];
+
+        [Tooltip("Footstep loudness, 0-1.")]
+        [Range(0f, 1f)] public float footstepVolume = 0.8f;
+
+        [Tooltip("Auto = use 'Footstep' Animation Events in the walk animation if it has them (sound matches the feet), " +
+                 "otherwise one step every Step Length metres.")]
+        public FootstepTiming footstepTiming = FootstepTiming.Auto;
+
+        [Tooltip("Distance timing only: metres walked per footstep. Time between steps = Step Length / Speed. " +
+                 "About 0.7 m for normal adult walking; match it to the walk animation if the model has one.")]
+        [Min(0.1f)] public float stepLength = 0.7f;
+
+        [Tooltip("Random pitch change per step (0.05 = +/-5%), so repeated clips sound less mechanical. 0 = always the same.")]
+        [Range(0f, 0.3f)] public float footstepPitchVariation = 0.05f;
+
+        public bool HasFootsteps
+        {
+            get
+            {
+                if (footstepClips == null) return false;
+                foreach (var c in footstepClips) if (c != null) return true;
+                return false;
+            }
+        }
+
+        /// <summary>Clip names joined with '|', or "none". For the data files.</summary>
+        public string FootstepClipNames
+        {
+            get
+            {
+                if (!HasFootsteps) return "none";
+                var names = new System.Collections.Generic.List<string>();
+                foreach (var c in footstepClips) if (c != null) names.Add(c.name);
+                return string.Join("|", names);
+            }
+        }
 
         public string ModelName => characterPrefab != null ? characterPrefab.name : "Cube";
 

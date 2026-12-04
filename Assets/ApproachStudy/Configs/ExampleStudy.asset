@@ -29,6 +29,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: A2
     characterPrefab: {fileID: 2082083721768561665, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -45,6 +55,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: B1
     characterPrefab: {fileID: 6324596894565705178, guid: 35f9cea57d0077c40ac712635fd79d38, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -61,6 +81,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: B2
     characterPrefab: {fileID: 6324596894565705178, guid: 35f9cea57d0077c40ac712635fd79d38, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -77,6 +107,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: C1
     characterPrefab: {fileID: 3482610064785118122, guid: 7d0102a37c4a21a479c4b7d92ce5109e, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -93,6 +133,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: C2
     characterPrefab: {fileID: 8316194130939869408, guid: 18f4d24bf15ad074fbd0716c819b99bd, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -109,6 +159,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: D1
     characterPrefab: {fileID: 2082083721768561665, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -125,6 +185,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: D2
     characterPrefab: {fileID: 2082083721768561665, guid: 6c79ba6efdfa9da49bec279394575df1, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -141,6 +211,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: E1
     characterPrefab: {fileID: 6324596894565705178, guid: 35f9cea57d0077c40ac712635fd79d38, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -157,6 +237,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: E2
     characterPrefab: {fileID: 6324596894565705178, guid: 35f9cea57d0077c40ac712635fd79d38, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -173,6 +263,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: F1
     characterPrefab: {fileID: 3482610064785118122, guid: 7d0102a37c4a21a479c4b7d92ce5109e, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -189,6 +289,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   - id: F2
     characterPrefab: {fileID: 8316194130939869408, guid: 18f4d24bf15ad074fbd0716c819b99bd, type: 3}
     cubeColor: {r: 0.95, g: 0.45, b: 0.2, a: 1}
@@ -205,6 +315,16 @@ MonoBehaviour:
     endBehaviour: 2
     holdTime: 2
     walkPastDistance: 2
+    footstepClips:
+    - {fileID: 8300000, guid: a9e11b5ff90440fea3b1f8a4f60b3f5c, type: 3}
+    - {fileID: 8300000, guid: 8278785b7cf745aa92e084994904f78e, type: 3}
+    - {fileID: 8300000, guid: 17f1b1e70a1c4ab5b749e2fb49c96c4e, type: 3}
+    - {fileID: 8300000, guid: d2d259bf063b4408b3f0398842585c79, type: 3}
+    - {fileID: 8300000, guid: 371ee7c0c4604eccbccb90ce11e469a1, type: 3}
+    footstepVolume: 0.8
+    footstepTiming: 0
+    stepLength: 0.7
+    footstepPitchVariation: 0.05
   defaultOrderMode: 1
   defaultCustomOrderIndex: 0
   customOrders:

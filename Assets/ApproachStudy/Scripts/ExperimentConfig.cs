@@ -17,6 +17,19 @@ namespace ApproachStudy
         LatinSquare
     }
 
+    /// <summary>When the ambient (background) sound plays.</summary>
+    public enum AmbientMode
+    {
+        /// <summary>From app start, continuously (also during setup and between participants).</summary>
+        Always,
+        /// <summary>From calibration (A in setup) until the session is finished.</summary>
+        DuringSession,
+        /// <summary>Only while a character is out (trial running), faded in and out.</summary>
+        DuringTrials,
+        /// <summary>Never.</summary>
+        Off
+    }
+
     [Serializable]
     public class TrialOrder
     {
@@ -63,6 +76,26 @@ namespace ApproachStudy
 
         [Tooltip("Seconds to keep recording after the character has finished (captures late reactions).")]
         [Min(0f)] public float postTrialRecordTime = 1.5f;
+
+        [Header("Ambient sound")]
+        [Tooltip("Looping background sound (room tone, street, cafe...). Not directional: it sounds the same whichever way the head turns. " +
+                 "Leave empty for no ambient sound. Footstep sounds are set per trial.")]
+        public AudioClip ambientClip;
+
+        [Tooltip("Ambient loudness, 0-1.")]
+        [Range(0f, 1f)] public float ambientVolume = 0.3f;
+
+        public AmbientMode ambientMode = AmbientMode.Always;
+
+        [Tooltip("Seconds to fade the ambient sound in or out.")]
+        [Min(0f)] public float ambientFadeTime = 1f;
+
+        [Header("Footstep distance")]
+        [Tooltip("Footsteps are at full volume within this distance of the head (metres) and get quieter further away.")]
+        [Min(0.1f)] public float footstepFullVolumeDistance = 1f;
+
+        [Tooltip("Beyond this distance (metres) footsteps stop getting quieter.")]
+        [Min(0.2f)] public float footstepMaxDistance = 20f;
 
         [Header("Recording")]
         [Tooltip("Samples per second. 0 = every rendered frame (72-120 Hz on Quest, depending on refresh rate).")]

@@ -113,6 +113,7 @@ namespace ApproachStudy
 
         ARCameraManager _cameraManager;
         Camera _camera;
+        AudioSource _ambient;
 
         InputAction _mainAction, _abortAction, _recalAction, _panelAction, _stickAction;
         readonly List<UnityEngine.XR.XRInputSubsystem> _inputSubsystems = new List<UnityEngine.XR.XRInputSubsystem>();
@@ -132,6 +133,7 @@ namespace ApproachStudy
 
             CreateInput();
             EnsurePassthrough();
+            SetupAudio();
             _status = StatusDisplay.Create(head, panelMaterial);
             _spotMarker = CreateSpotMarker();
             _spotMarker.SetActive(false);
@@ -156,6 +158,46 @@ namespace ApproachStudy
             _cameraManager = head.GetComponent<ARCameraManager>();
             if (_cameraManager == null) _cameraManager = head.gameObject.AddComponent<ARCameraManager>();
             _cameraManager.enabled = true;
+        }
+
+        /// <summary>
+        /// Makes sure the head hears 3D sound (an AudioListener on the camera) and creates the looping ambient source.
+        /// </summary>
+        void SetupAudio()
+        {
+            if (head != null && FindFirstObjectByType<AudioListener>() == null) head.gameObject.AddComponent<AudioListener>();
+
+            var go = new GameObject("AmbientSound");
+            go.transform.SetParent(transform, false);
+            _ambient = go.AddComponent<AudioSource>();
+            _ambient.playOnAwake = false;
+            _ambient.loop = true;
+            _ambient.spatialBlend = 0f;   // 2D: same in both ears whichever way the head turns
+            _ambient.volume = 0f;
+        }
+
+        /// <summary>Fades the ambient sound towards the volume the current state wants.</summary>
+        void UpdateAmbient(float dt)
+        {
+            if (_ambient == null) return;
+            AudioClip clip = config != null ? config.ambientClip : null;
+            if (_ambient.clip != clip) { _ambient.Stop(); _ambient.clip = clip; _ambient.volume = 0f; }
+            if (clip == null) return;
+
+            bool on;
+            switch (config.ambientMode)
+            {
+                case AmbientMode.Always: on = true; break;
+                case AmbientMode.DuringSession: on = _state != State.Setup && _state != State.Finished; break;
+                case AmbientMode.DuringTrials: on = _state == State.Running; break;
+                default: on = false; break;
+            }
+            float target = on ? config.ambientVolume : 0f;
+            float fade = config.ambientFadeTime;
+            _ambient.volume = fade > 0f ? Mathf.MoveTowards(_ambient.volume, target, dt * Mathf.Max(config.ambientVolume, 0.01f) / fade) : target;
+
+            if (_ambient.volume > 0f && !_ambient.isPlaying) _ambient.Play();
+            else if (_ambient.volume <= 0f && _ambient.isPlaying && !on) _ambient.Stop();
         }
 
         /// <summary>Material for a runtime-created object: a copy of <paramref name="template"/> in the given colour.</summary>
@@ -201,6 +243,7 @@ namespace ApproachStudy
             if (head == null || config == null) { UpdateVisuals(); return; }
 
             float dt = Time.deltaTime;
+            UpdateAmbient(dt);
             if (_flashTimer > 0f) _flashTimer -= dt;
             if (_endConfirmTimer > 0f) _endConfirmTimer -= dt;
 
@@ -476,7 +519,8 @@ namespace ApproachStudy
                 ? target - dir * def.walkPastDistance
                 : target + dir * Mathf.Min(def.stopDistance, def.startDistance);
 
-            _character = ApproachCharacter.Spawn(def, start, end, characterMaterial);
+            _character = ApproachCharacter.Spawn(def, start, end, characterMaterial,
+                config.footstepFullVolumeDistance, config.footstepMaxDistance);
 
             _ctx = new TrialContext
             {
@@ -537,7 +581,8 @@ namespace ApproachStudy
 
         void CompleteTrial()
         {
-            _logger.EndTrial(aborted: false);
+            _logger.EndTrial(aborted: false, footsteps: _character != null ? _character.FootstepCount : -1,
+                footstepTiming: _character != null ? _character.ResolvedFootstepTiming.ToString() : "");
             _logger.LogEvent(participantNumber, "trial_end", $"seq={_ctx.sequenceNumber} id={_ctx.def.id}");
             if (_ctx.def.endBehaviour != EndBehaviour.StopAndStay) DestroyCharacter();
 
@@ -550,7 +595,8 @@ namespace ApproachStudy
 
         void AbortTrial()
         {
-            _logger.EndTrial(aborted: true);
+            _logger.EndTrial(aborted: true, footsteps: _character != null ? _character.FootstepCount : -1,
+                footstepTiming: _character != null ? _character.ResolvedFootstepTiming.ToString() : "");
             _logger.LogEvent(participantNumber, "trial_aborted", $"seq={_ctx.sequenceNumber} id={_ctx.def.id} attempt={_ctx.attempt}");
             DestroyCharacter();
             _state = State.Ready;
@@ -591,6 +637,8 @@ namespace ApproachStudy
             sb.AppendLine($"sample_rate: {(config.sampleRate > 0 ? config.sampleRate.ToString(CultureInfo.InvariantCulture) + " Hz" : "every frame")}");
             sb.AppendLine($"post_trial_record_time_s: {config.postTrialRecordTime.ToString(CultureInfo.InvariantCulture)}");
             sb.AppendLine($"floor_source: {_floorSource}");
+            sb.AppendLine($"ambient: {(config.ambientClip != null ? config.ambientClip.name : "none")} volume={config.ambientVolume.ToString(CultureInfo.InvariantCulture)} mode={config.ambientMode} fade={config.ambientFadeTime.ToString(CultureInfo.InvariantCulture)}s");
+            sb.AppendLine($"footstep_distance: full_volume_within={config.footstepFullVolumeDistance.ToString(CultureInfo.InvariantCulture)}m max={config.footstepMaxDistance.ToString(CultureInfo.InvariantCulture)}m");
             sb.AppendLine($"device: {SystemInfo.deviceModel}");
             sb.AppendLine($"app_version: {Application.version}");
             sb.AppendLine($"unity_version: {Application.unityVersion}");
@@ -598,9 +646,10 @@ namespace ApproachStudy
             sb.AppendLine("Trials:");
             foreach (var t in config.trials)
                 sb.AppendLine(string.Format(CultureInfo.InvariantCulture,
-                    "  {0}: model={1} start={2}m lateral={3}m angle={4}deg speed={5}m/s stop={6}m end={7} hold={8}s walkPast={9}m scale={10} delay={11}s modelOffset={12} modelRot={13}",
+                    "  {0}: model={1} start={2}m lateral={3}m angle={4}deg speed={5}m/s stop={6}m end={7} hold={8}s walkPast={9}m scale={10} delay={11}s modelOffset={12} modelRot={13} footsteps={14} footstepVolume={15} footstepTiming={17} stepLength={16}m",
                     t.id, t.ModelName, t.startDistance, t.lateralOffset, t.approachAngle, t.speed, t.stopDistance,
-                    t.endBehaviour, t.holdTime, t.walkPastDistance, t.scale, t.startDelay, t.modelPositionOffset, t.modelRotationOffset));
+                    t.endBehaviour, t.holdTime, t.walkPastDistance, t.scale, t.startDelay, t.modelPositionOffset, t.modelRotationOffset,
+                    t.FootstepClipNames, t.footstepVolume, t.stepLength, t.footstepTiming));
             return sb.ToString();
         }
 
